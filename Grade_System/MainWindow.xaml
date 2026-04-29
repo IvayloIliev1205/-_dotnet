@@ -1,0 +1,142 @@
+﻿<Window x:Class="StudentGradeSystem.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:StudentGradeSystem.ViewModels"
+        Title="Student Grade System" Height="600" Width="850">
+
+    <Window.Resources>
+        <vm:MainViewModel x:Key="MainVM"/>
+        <vm:DemoViewModel x:Key="DemoVM"/>
+    </Window.Resources>
+
+    <TabControl>
+
+        <TabItem Header="Студентска система">
+            <Grid DataContext="{StaticResource MainVM}" Margin="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Grid.Column="0" Margin="0 0 10 10">
+                    <TextBlock Text="Добави студент" FontWeight="Bold" Margin="0 0 0 5"/>
+                    <TextBlock Text="Име:"/>
+                    <TextBox Text="{Binding NewStudentName, UpdateSourceTrigger=PropertyChanged}" Margin="0 0 0 5"/>
+                    <TextBlock Text="Факултетен номер:"/>
+                    <TextBox Text="{Binding NewStudentFacultyNumber, UpdateSourceTrigger=PropertyChanged}" Margin="0 0 0 5"/>
+                    <Button Content="Добави студент" Command="{Binding AddStudentCommand}" Padding="5"/>
+                    <TextBlock Text="{Binding ErrorMessage}" 
+                        Foreground="Red" 
+                        TextWrapping="Wrap"
+                        Margin="0 5 0 0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="0" Grid.Column="1" Margin="10 0 0 10">
+                    <TextBlock Text="Избери студент" FontWeight="Bold" Margin="0 0 0 5"/>
+                    <ComboBox ItemsSource="{Binding Students}"
+                              SelectedItem="{Binding SelectedStudent}"
+                              DisplayMemberPath="Name"
+                              Margin="0 0 0 5"/>
+                    <Button Content="Изтрий студент" Command="{Binding DeleteStudentCommand}" Padding="5"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="0" Margin="0 0 10 10">
+                    <TextBlock Text="Добави оценка" FontWeight="Bold" Margin="0 0 0 5"/>
+                    <TextBlock Text="Дисциплина:"/>
+                    <TextBox Text="{Binding NewCourseName, UpdateSourceTrigger=PropertyChanged}" Margin="0 0 0 5"/>
+                    <TextBlock Text="Кредити:"/>
+                    <TextBox Text="{Binding NewCourseCredits, UpdateSourceTrigger=PropertyChanged}" Margin="0 0 0 5"/>
+                    <TextBlock Text="Оценка (2-6):"/>
+                    <TextBox Text="{Binding NewGradeValue, UpdateSourceTrigger=PropertyChanged}" Margin="0 0 0 5"/>
+                    <Button Content="Добави оценка" Command="{Binding AddGradeCommand}" Padding="5"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="1" Margin="10 0 0 10">
+                    <TextBlock Text="Средна оценка:" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding AverageGrade}" FontSize="24" Foreground="DarkBlue"/>
+                </StackPanel>
+
+                <ListView Grid.Row="2" Grid.ColumnSpan="2"
+                          ItemsSource="{Binding SelectedStudentGrades}"
+                          SelectedItem="{Binding SelectedGrade}"
+                          Margin="0 10 0 0">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Дисциплина" DisplayMemberBinding="{Binding Course.Name}" Width="200"/>
+                            <GridViewColumn Header="Оценка" DisplayMemberBinding="{Binding Value}" Width="100"/>
+                            <GridViewColumn Header="Дата" DisplayMemberBinding="{Binding Date}" Width="200"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+                <Button 
+                    Grid.Row="3" Grid.ColumnSpan="2"
+                    Content="Изтрий оценка"
+                    Command="{Binding DeleteGradeCommand}"
+                    HorizontalAlignment="Left"
+                    Padding="5"
+                    Margin="0 5 0 0"/>
+
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Демонстрация">
+            <Grid DataContext="{StaticResource DemoVM}" Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0 0 0 10">
+                    <StackPanel Margin="0 0 20 0">
+                        <TextBlock Text="Въведи оценка за демонстрация:"/>
+                        <TextBox Text="{Binding InputValue, UpdateSourceTrigger=PropertyChanged}" 
+                 Width="100" Margin="0 5 0 0"/>
+                    </StackPanel>
+                    <StackPanel Margin="0 0 20 0">
+                        <TextBlock Text="Въведи дисциплина за демонстрация:"/>
+                        <TextBox Text="{Binding InputCourseName, UpdateSourceTrigger=PropertyChanged}" 
+                 Width="150" Margin="0 5 0 0"/>
+                    </StackPanel>
+                    <Button Content="Стартирай демонстрация"
+                            Command="{Binding RunDemoCommand}"
+                            Padding="10 5"
+                            VerticalAlignment="Bottom"/>
+                </StackPanel>
+
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0 0 10 0">
+                        <TextBlock Text="Демо 1 — Копиране" FontWeight="Bold" Margin="0 0 0 5"/>
+                        <TextBlock Text="{Binding Demo1Result}" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding Demo1Time}" Foreground="Gray" Margin="0 5 0 0" FontStyle="Italic"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Margin="10 0 10 0">
+                        <TextBlock Text="Демо 2 — Масив" FontWeight="Bold" Margin="0 0 0 5"/>
+                        <TextBlock Text="{Binding Demo2Result}" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding Demo2Time}" Foreground="Gray" Margin="0 5 0 0" FontStyle="Italic"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Margin="10 0 0 0">
+                        <TextBlock Text="Демо 3 — Boxing" FontWeight="Bold" Margin="0 0 0 5"/>
+                        <TextBlock Text="{Binding Demo3Result}" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding Demo3Time}" Foreground="Gray" Margin="0 5 0 0" FontStyle="Italic"/>
+                    </StackPanel>
+                </Grid>
+
+            </Grid>
+        </TabItem>
+
+    </TabControl>
+</Window>
